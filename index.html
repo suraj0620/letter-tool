@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Styled Text Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      background: #ffffff;
+      padding: 20px 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      width: 450px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #374151;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      margin-bottom: 15px;
+      resize: none;
+      background: #f9fafb;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #4b5563;
+      color: white;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #374151;
+    }
+    #stats {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 15px;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Text Operations Tool</h2>
+    <textarea id="textInput" placeholder="Type your text here..."></textarea>
+    
+    <div class="buttons">
+      <button onclick="toUpper()">UPPERCASE</button>
+      <button onclick="toLower()">lowercase</button>
+      <button onclick="capitalizeWords()">Capitalize Words</button>
+      <button onclick="removeSpaces()">Remove Spaces</button>
+      <button onclick="countText()">Count</button>
+      <button onclick="clearText()">Clear</button>
+    </div>
+
+    <div id="stats">
+      <strong>Total Words:</strong> 0 <br>
+      <strong>Total Characters:</strong> 0
+    </div>
+  </div>
+
+  <script>
+    function toUpper() {
+      let text = document.getElementById("textInput").value;
+      document.getElementById("textInput").value = text.toUpperCase();
+      countText();
+    }
+
+    function toLower() {
+      let text = document.getElementById("textInput").value;
+      document.getElementById("textInput").value = text.toLowerCase();
+      countText();
+    }
+
+    function capitalizeWords() {
+      let text = document.getElementById("textInput").value;
+      document.getElementById("textInput").value = text
+        .toLowerCase()
+        .replace(/\b\w/g, char => char.toUpperCase());
+      countText();
+    }
+
+    function removeSpaces() {
+      let text = document.getElementById("textInput").value;
+      document.getElementById("textInput").value = text.replace(/\s+/g, " ").trim();
+      countText();
+    }
+
+    function countText() {
+      let text = document.getElementById("textInput").value;
+      let wordCount = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+      let charCount = text.length;
+
+      document.getElementById("stats").innerHTML = `
+        <strong>Total Words:</strong> ${wordCount}<br>
+        <strong>Total Characters:</strong> ${charCount}
+      `;
+    }
+
+    function clearText() {
+      document.getElementById("textInput").value = "";
+      document.getElementById("stats").innerHTML = `
+        <strong>Total Words:</strong> 0<br>
+        <strong>Total Characters:</strong> 0
+      `;
+    }
+  </script>
+</body>
+</html>
